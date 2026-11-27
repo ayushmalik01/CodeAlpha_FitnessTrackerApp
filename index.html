@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fitness Tracker Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Header -->
+        <header>
+            <div>
+                <h1>💪 FitTrack</h1>
+                <p>Your Personal Fitness Dashboard</p>
+            </div>
+
+            <div class="date">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <h2>Welcome Back!</h2>
+            <p>Keep moving towards your fitness goals.</p>
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>👟 Steps</h3>
+                <h2 id="total-steps">0</h2>
+                <p>Daily Steps</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>🔥 Calories</h3>
+                <h2 id="total-calories">0</h2>
+                <p>Calories Burned</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>⏱️ Workout</h3>
+                <h2 id="total-workout">0</h2>
+                <p>Minutes Active</p>
+            </div>
+
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+
+            <h2>Daily Progress</h2>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>Steps Goal</span>
+                    <span id="steps-progress-text">0 / 10000</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="steps-progress" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="progress-item">
+                <div class="progress-heading">
+                    <span>Calories Goal</span>
+                    <span id="calories-progress-text">0 / 500</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="calories-progress" class="progress-fill"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Add Activity -->
+        <section class="activity-section">
+
+            <h2>➕ Add Fitness Activity</h2>
+
+            <form id="activity-form">
+
+                <div class="form-group">
+                    <label>Activity Type</label>
+
+                    <select id="activity-type" required>
+                        <option value="">Select Activity</option>
+                        <option value="Walking">Walking</option>
+                        <option value="Running">Running</option>
+                        <option value="Cycling">Cycling</option>
+                        <option value="Gym">Gym</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Duration (Minutes)</label>
+
+                    <input
+                        type="number"
+                        id="duration"
+                        min="1"
+                        placeholder="Enter duration"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Steps</label>
+
+                    <input
+                        type="number"
+                        id="steps"
+                        min="0"
+                        placeholder="Enter steps"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Calories Burned</label>
+
+                    <input
+                        type="number"
+                        id="calories"
+                        min="0"
+                        placeholder="Enter calories"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="add-activity">
+                    Add Activity
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Weekly Chart -->
+        <section class="chart-section">
+
+            <h2>📊 Weekly Fitness Progress</h2>
+
+            <canvas id="fitnessChart"></canvas>
+
+        </section>
+
+        <!-- Activity History -->
+        <section class="history-section">
+
+            <h2>📋 Activity History</h2>
+
+            <div id="activity-list">
+                <p>No activities recorded yet.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>FitTrack Fitness Dashboard | Stay Healthy, Stay Strong ❤️</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
